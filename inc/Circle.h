@@ -10,6 +10,7 @@ private:
 public:
     Circle(double radius);
     double calculateArea() const override;
+    void printArea() const override;
 };
 
 #endif // CIRCLE_H

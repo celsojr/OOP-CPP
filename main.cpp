@@ -1,22 +1,24 @@
-#include <iostream>
+#include <vector>
+#include "make_shape.hpp"
 #include "Rectangle.h"
 #include "Circle.h"
 
-void printArea(const Shape& shape) {
-    std::cout << "Area: " << shape.calculateArea() << std::endl;
-}
-
 int main() {
-    Rectangle rect(5.0, 10.0);
-    Circle circle(3.0);
+    std::vector<std::unique_ptr<Shape>> shapes;
 
-    printArea(rect);
-    printArea(circle);
+    shapes.push_back(make_shape<Rectangle>(5.0, 10.0));
+    shapes.push_back(make_shape<Circle>(3.0));
 
-    return 0;
+    for (const auto& s : shapes) {
+        s->printArea();
+    }
+
+    auto rect = new Rectangle(10, 10);
+    rect->printArea();
+    delete rect;
 }
 
 // g++ -o Shapes main.cpp Rectangle.cpp Circle.cpp -Iinc
 // .\Shapes.exe
-// Area: 50
-// Area: 28.2743
+// Area rect: 50
+// Area circle: 28.2743

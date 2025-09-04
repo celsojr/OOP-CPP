@@ -3,8 +3,9 @@
 
 class Shape {
 public:
-    virtual double calculateArea() const = 0; // Pure virtual function
     virtual ~Shape() = default; // Virtual destructor for proper cleanup
+    virtual double calculateArea() const = 0; // Pure virtual function
+    virtual void printArea() const = 0;
 };
 
 #endif // SHAPE_H

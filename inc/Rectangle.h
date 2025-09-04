@@ -11,6 +11,7 @@ private:
 public:
     Rectangle(double width, double height);
     double calculateArea() const override;
+    void printArea() const override;
 };
 
 #endif // RECTANGLE_H
